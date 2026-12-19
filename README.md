@@ -3,7 +3,7 @@
 A full-stack to-do list web app. Add, edit, complete, filter and delete tasks. The Express REST API and the frontend are served from a single Node.js container.
 
 ## Tech stack
-- Node.js 20 + Express (REST API)
+- Node.js 24 + Express (REST API)
 - HTML, CSS and vanilla JavaScript (frontend)
 - JSON file storage (`data/tasks.json`)
 - Docker (multi-stage build, healthcheck) and Docker Compose
