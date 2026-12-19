@@ -82,5 +82,65 @@ npm install
 npm start
 ```
 
+## Production URL
+
+The app is deployed and running at:
+
+**https://miniature-space-succotash-jjv7qvx94gxp2457-3000.app.github.dev/**
+
+- Health check: https://miniature-space-succotash-jjv7qvx94gxp2457-3000.app.github.dev/health
+- API: https://miniature-space-succotash-jjv7qvx94gxp2457-3000.app.github.dev/api/tasks
+
+> Hosted on a GitHub Codespace (a Linux cloud machine) running the Docker container. The link works only while the Codespace is running.
+
+## Deploy on a VPS / cloud server
+
+These steps were tested on a Linux server (GitHub Codespaces).
+
+**1. Check or install Git and Docker**
+```bash
+git --version
+docker --version
+docker compose version
+```
+If something is missing (Ubuntu/Debian):
+```bash
+sudo apt update && sudo apt install -y git
+curl -fsSL https://get.docker.com | sudo sh
+```
+
+**2. Clone the repository**
+```bash
+git clone https://github.com/RaghadSaqallah/TaskFlow-WebApp.git
+cd TaskFlow-WebApp
+```
+
+**3. Build the image**
+```bash
+docker build -t taskflow-webapp .
+```
+
+**4. Run the container**
+```bash
+docker run -d --name taskflow -p 3000:3000 -v taskflow-data:/app/data taskflow-webapp
+```
+
+**5. Verify**
+```bash
+docker ps --filter name=taskflow      # STATUS should show (healthy)
+curl http://localhost:3000/health     # {"status":"ok"}
+```
+Open `http://<SERVER-IP>:3000`. On a Codespace, forward port 3000 in the Ports tab and set it to **Public**.
+
+**6. Update or stop**
+```bash
+git pull
+docker rm -f taskflow
+docker build -t taskflow-webapp .
+docker run -d --name taskflow -p 3000:3000 -v taskflow-data:/app/data taskflow-webapp
+
+docker stop taskflow     # stop
+```
+
 ## Attribution
 This project was written from scratch. It is not based on an existing open-source project.
