@@ -1,0 +1,15 @@
+services:
+  taskflow:
+    build: .
+    image: taskflow-webapp:latest
+    container_name: taskflow
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    volumes:
+      - taskflow-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  taskflow-data:
