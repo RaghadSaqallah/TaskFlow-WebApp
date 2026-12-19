@@ -1,0 +1,29 @@
+:root{--bg:#e9eef1;--card:#fff;--ink:#12263a;--muted:#5d6f7e;--line:#cfd9e0;--accent:#0b6e6e;--mark:#ffe27a;--danger:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:48px 20px}
+h1{font-size:2.4rem;margin:0;letter-spacing:-.02em}
+header p{margin:4px 0 24px;color:var(--muted)}
+.add{display:flex;gap:8px}
+input[type=text]{flex:1;padding:12px 14px;border:2px solid var(--line);border-radius:6px;font:inherit;background:var(--card);color:var(--ink)}
+button{font:inherit;cursor:pointer;border-radius:6px;border:2px solid transparent}
+.add button{padding:12px 18px;background:var(--accent);color:#fff;font-weight:600}
+.add button:hover{background:#085858}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.filters{display:flex;gap:6px;margin:20px 0 10px}
+.filters button{padding:6px 14px;background:transparent;color:var(--muted);border-color:var(--line)}
+.filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:6px}
+li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+li input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+li .title{flex:1;word-break:break-word}
+li.done .title{color:var(--muted);text-decoration:line-through;background:linear-gradient(transparent 55%,var(--mark) 55%)}
+li button{background:transparent;color:var(--muted);padding:4px 10px;border-color:var(--line);font-size:.85rem}
+li button:hover{color:var(--ink);border-color:var(--ink)}
+li button.del:hover{color:var(--danger);border-color:var(--danger)}
+li .edit{flex:1;padding:6px 8px;border:2px solid var(--accent);border-radius:4px;font:inherit}
+#empty{color:var(--muted);text-align:center;padding:24px}
+#error{color:var(--danger);font-weight:600}
+@media (max-width:480px){.add{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
