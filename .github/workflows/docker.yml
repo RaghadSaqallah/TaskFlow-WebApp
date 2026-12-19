@@ -1,0 +1,23 @@
+name: Docker Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t taskflow-webapp .
+
+      - name: Run container and check health endpoint
+        run: |
+          docker run -d --name taskflow -p 3000:3000 taskflow-webapp
+          sleep 5
+          curl --fail http://localhost:3000/health
